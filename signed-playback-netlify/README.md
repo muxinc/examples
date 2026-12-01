@@ -26,23 +26,21 @@ The netlify endpoint will 302 redirect to the signed URL
 
 # Example (dev)
 
-1. Run netlify dev in one terminal
+1. Set `MUX_SIGNING_KEY` and `MUX_PRIVATE_KEY` to a Mux [signing key](https://www.mux.com/docs/guides/secure-video-playback) ID and its private key
 
-> netlify dev
+2. Install dependencies and run netlify dev
 
-You should see a local dev server running
+```
+yarn install
+netlify dev
+```
 
-2. Run netlify-lambda in another terminal window
-
-> netlify-lambda server ./functions
-
-You should see that netlify-lambda watches the ./functions directory and compiles
-changes into your build director (.netifly/.functions)
+You should see a local dev server running, with Netlify bundling the functions in ./functions
 
 3. Curl your local dev server
 
 ```
-curl -I  'http://localhost:56348/.netlify/functions/sign_playback_id?playbackId=<playback-id>'
+curl -I  'http://localhost:8888/.netlify/functions/sign_playback_id?playbackId=<playback-id>'
 ```
 
 You should see a 302 (redirect) with a `location` header that is the full signed mux url:
@@ -52,6 +50,6 @@ You should see a 302 (redirect) with a `location` header that is the full signed
 
 # Deploy
 
-1. Build using `netlify-lambda` and deploy with `netlify deploy`
+1. Set `MUX_SIGNING_KEY` and `MUX_PRIVATE_KEY` in your Netlify site's environment variables, then deploy with `netlify deploy`
 
-> netlify-lambda build ./functions` && netlify deploy --prod
+> netlify deploy --prod

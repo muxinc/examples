@@ -1,2 +1,5 @@
 [build]
-  functions = "./.netlify/functions"
+  functions = "functions"
+
+[functions]
+  node_bundler = "esbuild"

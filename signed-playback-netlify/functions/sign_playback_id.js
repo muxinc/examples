@@ -1,7 +1,7 @@
 const keySecret = process.env.MUX_PRIVATE_KEY
 import { signPlaybackId } from '../src/mux_signatures';
 
-exports.handler = async (event, context) => {
+export const handler = async (event, context) => {
   try {
     const { queryStringParameters } = event;
     const { playbackId } = queryStringParameters;

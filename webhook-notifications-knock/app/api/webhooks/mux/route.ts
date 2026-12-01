@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 
-import Mux from '@mux/mux-node';
+import Mux from '@mux/ts';
 
 import { Knock } from '@knocklabs/node';
 const knockClient = new Knock(process.env.KNOCK_SECRET_KEY);
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const body = await request.text();
   const event = JSON.parse(body);
   console.log(event);
-  //   const event = mux.webhooks.unwrap(body, headersList);
+  //   const event = await mux.webhooks.unwrap(body, headersList);
 
   switch (event.type) {
     case 'video.live_stream.active':

@@ -1,6 +1,8 @@
-const Mux = require('@mux/mux-node');
-const { Video } = new Mux(process.env.MUX_ACCESS_TOKEN, process.env.MUX_SECRET);
-const { JWT } = Mux;
+const Mux = require('@mux/ts');
+const mux = new Mux({
+    tokenId: process.env.MUX_ACCESS_TOKEN,
+    tokenSecret: process.env.MUX_SECRET,
+});
 
 exports.handler = async (event) => {
 
@@ -25,9 +27,9 @@ exports.handler = async (event) => {
         };
     }
 
-    const data = await Video.SigningKeys.create();
+    const data = await mux.system.signingKeys.create();
 
-    const token = JWT.sign(playbackId, {
+    const token = await mux.jwt.signPlaybackId(playbackId, {
         keyId: data.id,
         keySecret: data.private_key,
         type: playbackType,

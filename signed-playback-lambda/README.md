@@ -30,7 +30,7 @@ Pass `playbackId` and other configuration in the body of the request.
 
 ## Deployment
 1. Run `yarn build` to bundle all js code and create a zip file that can be uploaded to AWS Lambda.
-2. Create a new empty function in AWS Lambda. Be sure to select Node.js for the runtime option.
+2. Create a new empty function in AWS Lambda. Be sure to select Node.js 20.x or later for the runtime option.
 3. Add API Gateway as a trigger in the designer section.
 4. Change the code entry type option under the Function code section to "Upload a .zip file" and upload the zip created in the dist folder. 
 The handler reference will be `dist/lambda.handler`.
@@ -53,4 +53,4 @@ The handler reference will be `dist/lambda.handler`.
 ## Tools
 
 - [AWS Lambda](https://aws.amazon.com/lambda/)
-- [@mux/mux-node](https://github.com/muxinc/mux-node-sdk)
+- [@mux/ts](https://github.com/muxinc/mux-ts)
