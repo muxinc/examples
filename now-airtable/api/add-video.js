@@ -1,9 +1,9 @@
 const { json, send } = require('micro');
 const { createVideo, updateVideo } = require('../utils/airtable');
 const decorate = require('../utils/decorate');
-const Mux = require('@mux/mux-node');
+const Mux = require('@mux/ts');
 
-const { Video } = new Mux();
+const mux = new Mux();
 
 // `decorate` is a higher level function that wraps our callback to add
 // things like basic auth.
@@ -21,7 +21,7 @@ module.exports = decorate(
     try {
       // Now that we have our video created internally, we can use that ID in
       // the `passthrough` field when we create a new asset.
-      const upload = await Video.Uploads.create({
+      const upload = await mux.video.uploads.create({
         cors_origin: req.headers.origin,
         new_asset_settings: {
           playback_policies: ['public'],

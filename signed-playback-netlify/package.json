@@ -7,9 +7,6 @@
   "license": "MIT",
   "private": false,
   "dependencies": {
-    "@mux/mux-node": "^2.4.0"
-  },
-  "devDependencies": {
-    "netlify-lambda": "^1.6.3"
+    "@mux/ts": "^16.4.0"
   }
 }
