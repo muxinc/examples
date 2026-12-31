@@ -17,6 +17,7 @@ Get to know Mux by looking through examples! Contributions are always welcome, e
 | [gatsby-example-graphql](gatsby-example-graphql)             						| Gatsby project that uses Mux's OneGraph-powered GraphQL API 																												  	| JAMstack, VOD, GraphQL| JavaScript |
 | [swift-video-app](swift-video-app)                          						| Swift app that uses Mux Video, Mux Data and plays audio when the app goes into the background 																				| VOD, Mobile 		    | Swift      |
 | [swift-data-library-installation](swift-data-library-installation)				| An example Swift app that installs Mux Data using a wrapper library using [Swift Package Manager](https://www.swift.org/package-manager/)										| Mobile, Integration   | Swift      |
+| [data-startup-comparison](data-startup-comparison) | Compare p95 video startup times between two player versions from a daily Mux Data CSV in a local background worker | Mux Data | JavaScript, Python |
 | [aws-recommendation-engine](aws-recommendation-engine)      						| An example of using Mux Data streaming exports to recommend content with Amazon Personalize 																				  	| VOD, Serverless 	    | TypeScript |
 | [live-stream-latest-thumbnail-demos](live-stream-latest-thumbnail-demos)          | A couple of small demos, which use the OpenAI APIs to poll the latest thumbnail of a live stream, and analyse its contents, or moderate the content.                          | Live, Moderation, AI  | JavaScript |
 
