@@ -1,0 +1,14 @@
+{
+  "name": "mux-data-startup-comparison",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.24.0 <25 || >=26.15.1 <27" },
+  "scripts": {
+    "setup": "primitive-first-worker --init --from ./report.mjs#compare",
+    "work": "node first-job/worker.mjs work-checked startup-1 --input-file snapshot.json",
+    "test": "node --test report.test.mjs"
+  },
+  "dependencies": {
+    "@primitivesystemsdev/first-worker": "0.85.0"
+  }
+}

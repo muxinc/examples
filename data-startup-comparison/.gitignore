@@ -1,0 +1,6 @@
+node_modules/
+first-job/
+snapshot.json
+*.csv
+*.csv.gz
+__pycache__/
